@@ -1,5 +1,5 @@
 /* ============================================================
-   סגנונות האתר — המיתוג "מטעם מכון התקנים הישראלי · ענף בניה ותשתיות".
+   סגנונות האתר — המיתוג "מכון התקנים הישראלי · ענף בניה ותשתיות".
    שפת העיצוב של הבלאנק ושל דף המחירון: לבן, כחול #014795, והצהוב של הקשת #FFD65A.
    התוכן נפרש על רוחב המסך (עד 1520 פיקסלים), ואזורים צבועים נמתחים מקצה לקצה.
    הצבעים והגופן מגיעים מ-tokens/*.css.
@@ -278,12 +278,14 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 }
 
 /* ---------- פס פעולות דביק בתחתית המסך (טלפון בלבד) ---------- */
+/* ירוק של וואטסאפ, כהה מהמקורי: על הירוק הבהיר כיתוב לבן לא עומד בדרישת הניגודיות של תקן הנגישות */
+:root { --wa: #107A3E; }
 .mobile-bar { display: none; }
 .wa-float {
   position: fixed; inset-inline-end: 20px; bottom: 22px; z-index: 55;
   width: 54px; height: 54px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  background: #25D366; color: #fff; box-shadow: 0 6px 16px rgba(16, 32, 58, 0.2);
+  background: var(--wa); color: #fff; box-shadow: 0 6px 16px rgba(16, 32, 58, 0.2);
   transition: transform 200ms var(--ease);
 }
 .wa-float:hover { transform: scale(1.05); text-decoration: none; }
@@ -302,7 +304,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
   }
   .mobile-bar-btn.primary { background: var(--blue-500); color: #fff; }
   .mobile-bar-btn.secondary { background: #fff; color: var(--blue-500); border: 1px solid var(--line); }
-  .mobile-bar-btn.whatsapp { background: #25D366; color: #fff; }
+  .mobile-bar-btn.whatsapp { background: var(--wa); color: #fff; }
 }
 
 /* ---------- דף הבית ---------- */
@@ -365,6 +367,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 .hx-stats { display: flex; flex-wrap: wrap; row-gap: 16px; margin-top: clamp(32px, 4vw, 52px); padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
 .hx-stats > div { padding-inline-end: clamp(14px, 1.8vw, 28px); margin-inline-end: clamp(14px, 1.8vw, 28px); border-inline-end: 1px solid rgba(255, 255, 255, 0.18); }
 .hx-stats > div:last-child { border: none; margin: 0; padding: 0; }
+/* במחשב: שלוש הנקודות תמיד בשורה אחת (כשהמקום צר, השורה הקטנה נשברת לשתיים) */
+@media (min-width: 1001px) { .hx-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; } }
 .hx-stats .n { font-size: clamp(2.1rem, 1.5rem + 1.8vw, 3.1rem); font-weight: 800; line-height: 1.05; color: #fff; letter-spacing: -0.02em; }
 .hx-stats .n.plain { font-size: clamp(1.1rem, 0.95rem + 0.55vw, 1.4rem); line-height: 1.3; color: var(--yellow-400); letter-spacing: 0; white-space: nowrap; }
 .hx-stats .l { font-size: 13.5px; color: rgba(255, 255, 255, 0.72); margin-top: 3px; }
@@ -479,9 +483,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 
 /* רמז: אפשר לגרור את הדגם. מופיע אחרי רגע, ונעלם אחרי גרירה ראשונה */
 .x3-hint {
-  position: absolute; left: clamp(16px, 4vw, 64px); bottom: clamp(24px, 4vw, 48px); z-index: 3;
+  position: absolute; left: 92px; bottom: clamp(24px, 4vw, 48px); z-index: 3;   /* 92: משאיר מקום לכפתור הוואטסאפ הצף */
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff;
+  background: rgba(0, 32, 84, 0.78); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff;   /* רקע כהה: הרמז עומד גם על הדיסק הבהיר */
   font-size: 13px; font-weight: 500; pointer-events: none; opacity: 0;
 }
 html.motion-ready .hx-scene.is-ready:not(.was-dragged) .x3-hint { animation: hintIn 0.6s var(--ease) 3s forwards; }
@@ -517,11 +521,12 @@ html.motion-ready .hx-scene.is-ready:not(.was-dragged) .x3-hint { animation: hin
   }
   .x3-wait-floor { left: 50%; top: 58%; width: min(84%, 520px); }
   .hx-scene.is-fallback { top: auto; left: auto; width: auto; transform: none; height: auto; margin: 24px var(--gutter) 0; }
-  .x3-hint { left: 50%; bottom: 10px; transform: translateX(-50%); }
+  .x3-hint { left: 50%; bottom: 10px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); }
   html.motion-ready .hx-scene.is-ready:not(.was-dragged) .x3-hint { animation-name: hintInC; }
 }
 @keyframes hintInC { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translateX(-50%); } }
 @media (max-width: 600px) {
+  .x3-hint { font-size: 12px; }
   .x3-tag { padding: 8px 10px 8px 9px; gap: 9px; max-width: 220px; }
   .x3-ic { width: 32px; height: 32px; }
   .x3-tx b { font-size: 14px; }
@@ -783,6 +788,7 @@ html.motion-ready .steps-line:not(.in) span { transform: scaleX(0); }
 .t-row { padding: 11px 12px; border-bottom: 1px solid var(--hair); font-size: 15px; transition: background-color 150ms ease; }
 .t-row:hover { background: #FAFCFE; }
 .t-row .std { color: var(--text-muted); font-size: 14px; }
+.t-row .nt { display: block; margin-top: 1px; font-size: 13px; color: var(--text-muted); }   /* ההערה שליד שם הבדיקה במחירון */
 .t-row .act { justify-self: end; font-size: 13.5px; font-weight: 600; color: var(--blue-500); display: inline-flex; align-items: center; gap: 4px; opacity: 0.85; }
 .t-row:hover .act { opacity: 1; }
 mark { background: var(--yellow-100); color: inherit; border-radius: 2px; padding: 0 1px; }
@@ -1076,8 +1082,10 @@ html.motion-ready .ab-pin::after { animation: abPulse 2.8s var(--ease) infinite;
 }
 .dx-list {
   list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 12px;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(0, 1fr)); grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); grid-auto-flow: column;
 }
+/* "לא מצאתם?" — שורה רחבה בתחתית, מתחת לשתי העמודות. --rows: מספר השורות לפי מספר התחומים, ועוד אחת (HomeScreen) */
+.dx-list > li:last-child { grid-column: 1 / -1; grid-row: -2 / -1; }
 .dx-list > li { display: flex; }
 .dx-row {
   position: relative; flex: 1; display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 8px 14px; box-sizing: border-box;
@@ -1373,7 +1381,7 @@ html.motion-ready .page-head .cat-find { animation-delay: 0.22s; }
 
 /* שורת הניקוד של משחקי העכבר בדגם: מופיעה אחרי הלחיצה הראשונה, באותו מקום של הרמז */
 .x3-score {
-  position: absolute; left: clamp(16px, 4vw, 64px); bottom: clamp(24px, 4vw, 48px); z-index: 3;
+  position: absolute; left: 92px; bottom: clamp(24px, 4vw, 48px); z-index: 3;   /* 92: משאיר מקום לכפתור הוואטסאפ הצף */
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
   background: var(--yellow-400); color: var(--blue-900); font-size: 13.5px; font-weight: 700;
   pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.45s var(--ease);
@@ -1493,7 +1501,7 @@ html.live .pg-art::after { animation: spinSlow 40s linear infinite reverse; }
     height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius-md);
     font-weight: 600; font-size: 16px; text-decoration: none !important; background: #fff; color: var(--blue-500); border: 1px solid var(--line);
   }
-  .menu-contact a.wa { background: #25D366; color: #fff; border-color: #25D366; }
+  .menu-contact a.wa { background: var(--wa); color: #fff; border-color: var(--wa); }
 }
 
 @media (max-width: 760px) {
